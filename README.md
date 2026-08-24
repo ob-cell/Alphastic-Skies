@@ -1,6 +1,6 @@
 # Alphastic Skies
 
-<img src="https://cdn.modrinth.com/data/cached_images/d317bf4c7f36cba916aee96da603ba2cf43fd776_0.webp" width="40%" alt="Description">
+<img src="https://i.imgur.com/9qalMAQ.png" width="50%" alt="Description">
 
 A simple fabric mod that changes the sky renderer to make it fit to Notch's original vision of a sky (Alpha - beta).
 
