@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.kintux.alphasticskies.client.mixin",
+  "client": [
+    "SunriseColorMixin",
+    "ExampleClientMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
