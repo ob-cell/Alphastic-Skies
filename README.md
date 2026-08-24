@@ -45,3 +45,6 @@ I used AI to help me with some parts of the code. it's clearly annotated on the 
 ## License
 
 This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+
+
+<img src="https://i.imgur.com/jA5disL.png" width="50%" alt="Description">
