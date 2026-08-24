@@ -1,23 +1,23 @@
 # Alphastic Skies
 
-![Banner](https://cdn.modrinth.com/data/cached_images/d317bf4c7f36cba916aee96da603ba2cf43fd776_0.webp)
+<img src="https://cdn.modrinth.com/data/cached_images/d317bf4c7f36cba916aee96da603ba2cf43fd776_0.webp" width="40%" alt="Description">
 
 A simple fabric mod that changes the sky renderer to make it fit to Notch's original vision of a sky (Alpha - beta).
 
-## Setup
+# Setup
 
-# Prerequisites
+## Prerequisites
 
 *    Java Development Kit (JDK) 21 (or the version required by your target Minecraft version)
 *    Git
 *    An IDE (Visual Studio Code works too with Extension Pack for Java and Gradle for Java extensions.)
 
-# 1. Clone the repository
+## 1. Clone the repository
 ```
 git clone https://github.com/ob-cell/Alphastic-Skies.git
 cd Alphastic-Skies
 ```
-# 2. Build the mod (on VScode)
+## 2. Build the mod (on VScode)
 After you do all the changes you want build the jar files with the following
 **On VScode:**
 ```
@@ -25,13 +25,13 @@ After you do all the changes you want build the jar files with the following
 ```
 The compiled .jar file will be generated in the build/libs/ directory.
 
-# 2.1 Build the mod (on IntelliJ IDEA)
+## 2.1 Build the mod (on IntelliJ IDEA)
 * Open IntelliJ and select Open.
 * Navigate to the cloned folder and select the **build.gradle file**.
 * Open as Project and wait for Gradle to import and sync dependencies.
 * Run **./gradlew genSources** in the terminal if references are not resolving.
 
-# 3. Test the mod
+## 3. Test the mod
 
 To launch Minecraft directly on your IDE/Code editor execute the following command:
 ```
