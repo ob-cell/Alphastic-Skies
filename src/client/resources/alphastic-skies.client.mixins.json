@@ -1,10 +1,12 @@
 {
   "required": true,
   "package": "com.kintux.alphasticskies.client.mixin",
-  "client": [
-    "SunriseColorMixin",
-    "ExampleClientMixin"
-  ],
+"client": [
+  "ExampleClientMixin",
+  "SunriseColorMixin",
+  "RainFogMixin",
+  "CinematicGradeMixin"
+],
   "injectors": {
     "defaultRequire": 1
   }
