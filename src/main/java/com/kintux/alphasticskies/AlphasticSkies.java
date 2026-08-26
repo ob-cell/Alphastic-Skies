@@ -16,7 +16,7 @@ public class AlphasticSkies implements ModInitializer {
 	@Override
 	public void onInitialize() {
 
-		LOGGER.info("Hello Fabric world!");
+		LOGGER.info("Hello Fabric world! Hello kintux! it works fine as you can see, very silly");
 	}
 
 	public static Identifier id(String path) {

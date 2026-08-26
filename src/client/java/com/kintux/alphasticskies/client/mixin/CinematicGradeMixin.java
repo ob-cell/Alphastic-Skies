@@ -29,7 +29,6 @@ public class CinematicGradeMixin {
     @Final
     private RenderTarget mainRenderTarget;
 
-   
     @Shadow
     @Final
     private CrossFrameResourcePool resourcePool;

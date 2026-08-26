@@ -22,7 +22,7 @@ public class RainFogMixin {
     private static final float EXTRA_FOG_END_REDUCTION = 90.0F;
 
     // Don't let fog collapse to an unusably short distance regardless of settings.
-    private static final float MIN_FOG_END = 28.0F;
+    private static final float MIN_FOG_END = 30.0F;
     private static final float MIN_FOG_SPAN = 8.0F;
 
 
@@ -54,7 +54,6 @@ public class RainFogMixin {
         fog.environmentalStart = fog.environmentalStart - EXTRA_FOG_START_REDUCTION * eased;
         fog.environmentalEnd = fog.environmentalEnd - EXTRA_FOG_END_REDUCTION * eased;
 
-        // Safety clamps so heavy rain never makes fog nonsensically close or inverted.
         fog.environmentalEnd = Math.max(MIN_FOG_END, fog.environmentalEnd);
         fog.environmentalStart = Mth.clamp(fog.environmentalStart, 0.0F, fog.environmentalEnd - MIN_FOG_SPAN);
     }
