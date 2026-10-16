@@ -5,13 +5,16 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.client.renderer.state.level.SkyRenderState;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
+import org.joml.Vector4f;
+import org.joml.Vector4fc;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
 
 @Mixin(SkyRenderer.class)
 public class SunriseColorMixin {
@@ -51,37 +54,25 @@ public class SunriseColorMixin {
         float saturationMultiplier = lerp(AlphasticSkiesConfig.INSTANCE.daySaturationBoost, 1.0F, duskProgress);
         float brightnessScale = lerp(AlphasticSkiesConfig.INSTANCE.dayBrightnessScale, 1.0F, duskProgress);
         if (saturationMultiplier > 1.001F || brightnessScale < 0.999F) {
-            state.skyColor = saturateColor(state.skyColor, saturationMultiplier);
-            state.skyColor = darkenColor(state.skyColor, brightnessScale);
+            Vector3f sky = saturateColor(state.skyColor, saturationMultiplier);
+            state.skyColor = darkenColor(sky, brightnessScale);
         }
 
-        int vanillaGlowColor = state.sunriseAndSunsetColor;
-        int alpha8 = (vanillaGlowColor >>> 24) & 0xFF;
-        if (alpha8 == 0) {
+        Vector4fc vanillaGlow = state.sunriseAndSunsetColor;
+        float t = vanillaGlow.w();
+        if (toByte(t) == 0) {
             return;
         }
 
-        float t = alpha8 / 255.0F;
-
         float[] glowRgb = sampleGradient(t, GLOW_STOPS);
-        int a = alpha8;
-        int r = toByte(glowRgb[0]);
-        int g = toByte(glowRgb[1]);
-        int b = toByte(glowRgb[2]);
-        state.sunriseAndSunsetColor = (a << 24) | (r << 16) | (g << 8) | b;
+        state.sunriseAndSunsetColor = new Vector4f(glowRgb[0], glowRgb[1], glowRgb[2], t);
 
-        int vanillaSky = state.skyColor;
-        float vr = ((vanillaSky >> 16) & 0xFF) / 255.0F;
-        float vg = ((vanillaSky >> 8) & 0xFF) / 255.0F;
-        float vb = (vanillaSky & 0xFF) / 255.0F;
-
+        Vector3fc vanillaSky = state.skyColor;
         float tintStrength = t * SKY_TINT_MAX_STRENGTH;
-        float nr = lerp(vr, SKY_TINT_R, tintStrength);
-        float ng = lerp(vg, SKY_TINT_G, tintStrength);
-        float nb = lerp(vb, SKY_TINT_B, tintStrength);
-
-        int skyAlpha = (vanillaSky >>> 24) & 0xFF;
-        state.skyColor = (skyAlpha << 24) | (toByte(nr) << 16) | (toByte(ng) << 8) | toByte(nb);
+        state.skyColor = new Vector3f(
+                clamp01(lerp(vanillaSky.x(), SKY_TINT_R, tintStrength)),
+                clamp01(lerp(vanillaSky.y(), SKY_TINT_G, tintStrength)),
+                clamp01(lerp(vanillaSky.z(), SKY_TINT_B, tintStrength)));
     }
 
     private static int toByte(float v) {
@@ -91,27 +82,23 @@ public class SunriseColorMixin {
         return i;
     }
 
-    private static int saturateColor(int color, float multiplier) {
-        float r = ((color >> 16) & 0xFF) / 255.0F;
-        float g = ((color >> 8) & 0xFF) / 255.0F;
-        float b = (color & 0xFF) / 255.0F;
-
-        float luminance = 0.299F * r + 0.587F * g + 0.114F * b;
-        float nr = luminance + (r - luminance) * multiplier;
-        float ng = luminance + (g - luminance) * multiplier;
-        float nb = luminance + (b - luminance) * multiplier;
-
-        int alpha = (color >>> 24) & 0xFF;
-        return (alpha << 24) | (toByte(nr) << 16) | (toByte(ng) << 8) | toByte(nb);
+    private static float clamp01(float v) {
+        return v < 0.0F ? 0.0F : Math.min(v, 1.0F);
     }
 
-    private static int darkenColor(int color, float scale) {
-        float r = ((color >> 16) & 0xFF) / 255.0F;
-        float g = ((color >> 8) & 0xFF) / 255.0F;
-        float b = (color & 0xFF) / 255.0F;
+    private static Vector3f saturateColor(Vector3fc c, float multiplier) {
+        float luminance = 0.299F * c.x() + 0.587F * c.y() + 0.114F * c.z();
+        return new Vector3f(
+                clamp01(luminance + (c.x() - luminance) * multiplier),
+                clamp01(luminance + (c.y() - luminance) * multiplier),
+                clamp01(luminance + (c.z() - luminance) * multiplier));
+    }
 
-        int alpha = (color >>> 24) & 0xFF;
-        return (alpha << 24) | (toByte(r * scale) << 16) | (toByte(g * scale) << 8) | toByte(b * scale);
+    private static Vector3f darkenColor(Vector3fc c, float scale) {
+        return new Vector3f(
+                clamp01(c.x() * scale),
+                clamp01(c.y() * scale),
+                clamp01(c.z() * scale));
     }
 
     private static float[] sampleGradient(float t, float[][] stops) {
