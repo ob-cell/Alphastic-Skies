@@ -1,0 +1,44 @@
+{
+	"schema_version": 1,
+	"quilt_loader": {
+		"group": "com.kintux.alphasticskies",
+		"id": "alphastic-skies",
+		"version": "${version}",
+		"metadata": {
+			"name": "Alphastic Skies",
+			"description": "A sky renderer inspired by Minecraft's alpha and beta-era skies.",
+			"contributors": {
+				"Anis": "Owner"
+			},
+			"contact": {
+				"sources": "https://github.com/ob-cell/Alphastic-Skies"
+			},
+			"icon": "assets/alphastic-skies/icon.png"
+		},
+		"entrypoints": {
+			"init": "com.kintux.alphasticskies.AlphasticSkies",
+			"client_init": "com.kintux.alphasticskies.client.AlphasticSkiesClient"
+		},
+		"depends": [
+			{
+				"id": "quilt_loader",
+				"versions": ">=0.31.0-beta.4"
+			},
+			{
+				"id": "minecraft",
+				"versions": ">=26.3"
+			},
+			{
+				"id": "java",
+				"versions": ">=25"
+			}
+		]
+	},
+	"mixin": [
+		"alphastic-skies.mixins.json",
+		{
+			"config": "alphastic-skies.client.mixins.json",
+			"environment": "client"
+		}
+	]
+}

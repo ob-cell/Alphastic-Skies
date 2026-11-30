@@ -1,0 +1,41 @@
+{
+    "targets": {
+        "swap": {}
+    },
+    "passes": [
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "alphastic-skies:post/cinematic_grade",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "minecraft:main",
+                    "bilinear": true
+                }
+            ],
+            "output": "swap",
+            "uniforms": {
+                "GradeConfig": [
+                    { "name": "VignetteStrength", "type": "float", "value": 0.35 },
+                    { "name": "VignetteRadius", "type": "float", "value": 0.75 },
+                    { "name": "Saturation", "type": "float", "value": 1.15 },
+                    { "name": "Contrast", "type": "float", "value": 1.08 },
+                    { "name": "ShadowTint", "type": "vec3", "value": [0.95, 1.0, 1.05] },
+                    { "name": "HighlightTint", "type": "vec3", "value": [1.05, 1.0, 0.95] }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "alphastic-skies:post/copy",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "swap",
+                    "bilinear": true
+                }
+            ],
+            "output": "minecraft:main"
+        }
+    ]
+}
